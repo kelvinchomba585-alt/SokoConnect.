@@ -1235,3 +1235,268 @@ body {
 .farmer-order-item select:focus {
     outline: 2px solid #27834d;
 }
+
+/* ==============================
+   ADD PRODUCT PAGE
+============================== */
+
+.add-product-page {
+  background: #f4f8f4;
+  min-height: 100vh;
+  padding: 45px 20px;
+}
+
+.add-product-container {
+  max-width: 780px;
+  margin: 0 auto;
+  background: #ffffff;
+  padding: 35px 40px;
+  border-radius: 14px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+.add-product-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.add-product-icon {
+  font-size: 42px;
+}
+
+.add-product-heading h1 {
+  color: #166534;
+  font-size: 30px;
+  margin: 12px 0;
+}
+
+.add-product-heading p {
+  color: #64748b;
+  font-size: 15px;
+}
+
+.add-product-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-section-title {
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 12px;
+  margin-top: 10px;
+}
+
+.form-section-title h3 {
+  color: #166534;
+  font-size: 18px;
+  margin-bottom: 5px;
+}
+
+.form-section-title p {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.add-product-form .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.add-product-form label {
+  color: #334155;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.add-product-form input,
+.add-product-form textarea,
+.add-product-form select {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #1f2937;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  box-sizing: border-box;
+}
+
+.add-product-form input:focus,
+.add-product-form textarea:focus,
+.add-product-form select:focus {
+  border-color: #166534;
+  box-shadow: 0 0 0 3px rgba(22, 101, 52, 0.10);
+}
+
+.add-product-form textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+.add-product-form .form-row {
+  display: flex;
+  gap: 20px;
+}
+
+.add-product-submit {
+  background: #166534;
+  color: #ffffff;
+  border: none;
+  padding: 15px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+  margin-top: 10px;
+}
+
+.add-product-submit:hover {
+  background: #14532d;
+  transform: translateY(-1px);
+}
+
+.add-product-form .success-message,
+.add-product-container .success-message {
+  background: #dcfce7;
+  color: #166534;
+  padding: 12px;
+  border-radius: 8px;
+}
+
+.add-product-container .error-message {
+  background: #fee2e2;
+  color: #b91c1c;
+  padding: 12px;
+  border-radius: 8px;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 600px) {
+  .add-product-page {
+    padding: 20px 12px;
+  }
+
+  .add-product-container {
+    padding: 25px 18px;
+  }
+
+  .add-product-heading h1 {
+    font-size: 24px;
+  }
+
+  .add-product-form .form-row {
+    flex-direction: column;
+    gap: 20px;
+  }
+}
+
+/* ABOUT US SECTION */
+
+.about-section {
+  padding: 80px 7%;
+  background: #f0fdf4;
+  scroll-margin-top: 80px;
+}
+
+.about-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.about-heading {
+  max-width: 750px;
+  margin: 0 auto 45px;
+  text-align: center;
+}
+
+.about-tagline {
+  color: #166534;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.about-heading h2 {
+  color: #14532d;
+  font-size: 34px;
+  margin-bottom: 18px;
+}
+
+.about-heading > p:last-child {
+  color: #4b5563;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.about-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.about-card {
+  background: #ffffff;
+  padding: 30px 25px;
+  border-radius: 12px;
+  border: 1px solid #dcfce7;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.about-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+}
+
+.about-card h3 {
+  color: #166534;
+  font-size: 21px;
+  margin-bottom: 15px;
+}
+
+.about-card p {
+  color: #4b5563;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* TABLET RESPONSIVENESS */
+
+@media (max-width: 900px) {
+  .about-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+  .about-section {
+    padding: 55px 20px;
+  }
+
+  .about-heading h2 {
+    font-size: 26px;
+  }
+
+  .about-heading > p:last-child {
+    font-size: 14px;
+  }
+
+  .about-cards {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .about-card {
+    padding: 24px 20px;
+  }
+}

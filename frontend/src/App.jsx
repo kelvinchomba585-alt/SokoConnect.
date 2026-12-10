@@ -298,7 +298,17 @@ function App() {
                 <nav>
                   <a href="/">Home</a>
                   <a href="#products">Products</a>
-                  <a href="#about">About Us</a>
+                  <a
+                    href="#about"
+                    onClick={(e) => {
+                      e.preventDefault()
+                      document.getElementById('about')?.scrollIntoView({
+                        behavior: 'smooth'
+                      })
+                    }}
+                  >
+                    About Us
+                  </a>
                 </nav>
                 {cartOpen && (
                   <div className="cart-panel">
@@ -408,7 +418,14 @@ function App() {
                   Grow More. Waste Less. Earn Better.
                 </p>
 
-                <button className="explore-btn">
+               <button
+                  className="explore-btn"
+                  onClick={() =>
+                    document.getElementById('products')?.scrollIntoView({
+                      behavior: 'smooth'
+                    })
+                  }
+                >
                   Explore Marketplace
                 </button>
               </div>
@@ -420,7 +437,7 @@ function App() {
             </div>
           </section>
           {/* MARKETPLACE SECTION */}
-          <section className="marketplace-section">
+          <section id="products" className="marketplace-section">
 
             <div className="section-heading">
               <p className="tagline">FRESH FROM OUR FARMERS</p>
@@ -543,11 +560,69 @@ function App() {
 
             </div>
 
-            <div className="view-all">
-              <button>Explore All Products →</button>
+           <div className="view-all">
+              <button
+                onClick={() => {
+                  setSelectedCategory('All Products')
+                  setSearchTerm('')
+                  document.getElementById('products')?.scrollIntoView({
+                    behavior: 'smooth'
+                  })
+                }}
+              >
+                Explore All Products →
+              </button>
             </div>
 
+                   </section>
+
+          {/* ABOUT US SECTION */}
+          <section id="about" className="about-section">
+            <div className="about-container">
+
+              <div className="about-heading">
+                <p className="about-tagline">ABOUT SOKOCONNECT</p>
+                <h2>Empowering Farmers, Connecting Markets</h2>
+
+                <p>
+                  SokoConnect is a digital marketplace that connects
+                  small-scale farmers directly with buyers. We make it
+                  easier for farmers to showcase their produce, reach
+                  more customers and grow their businesses.
+                </p>
+              </div>
+
+              <div className="about-cards">
+
+                <div className="about-card">
+                  <h3>Our Mission</h3>
+                  <p>
+                    To create better market opportunities for small-scale
+                    farmers through accessible technology.
+                  </p>
+                </div>
+
+                <div className="about-card">
+                  <h3>Our Vision</h3>
+                  <p>
+                    A future where every farmer can access fair markets
+                    and grow a sustainable business.
+                  </p>
+                </div>
+
+                <div className="about-card">
+                  <h3>What We Value</h3>
+                  <p>
+                    Fair opportunities, community empowerment,
+                    transparency and sustainable agriculture.
+                  </p>
+                </div>
+
+              </div>
+
+            </div>
           </section>
+
         </main>
                   </div>
             }
