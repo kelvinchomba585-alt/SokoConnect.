@@ -5,10 +5,11 @@ import { registerFarmer } from '../services/authService'
 function Register() {
     const navigate = useNavigate()
 
-    const [formData, setFormData] = useState({
+   const [formData, setFormData] = useState({
         username: '',
         email: '',
         password: '',
+        role: 'farmer',
     })
 
     const [error, setError] = useState('')
@@ -41,7 +42,7 @@ function Register() {
         <div className="auth-container">
             <div className="auth-card">
                 <h1>Join SokoConnect</h1>
-                <p>Create your farmer account</p>
+                <p>Create your SokoConnect account</p>
 
                 {error && <p className="auth-error">{error}</p>}
 
@@ -63,6 +64,16 @@ function Register() {
                         onChange={handleChange}
                         required
                     />
+
+                    <select
+                        name="role"
+                        value={formData.role}
+                        onChange={handleChange}
+                        required
+                    >
+                        <option value="farmer">Register as a Farmer</option>
+                        <option value="buyer">Register as a Buyer</option>
+                    </select>
 
                     <input
                         type="password"

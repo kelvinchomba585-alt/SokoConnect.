@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { loginFarmer } from '../services/authService'
+import { loginFarmer, getFarmerProfile } from '../services/authService'
 
 function Login() {
     const navigate = useNavigate()
@@ -26,9 +26,19 @@ function Login() {
         setLoading(true)
 
         try {
-            await loginFarmer(formData)
+           await loginFarmer(formData)
+
+            const profile = await getFarmerProfile()
+
+            localStorage.setItem('userRole', profile.role)
+
             alert('Login successful!')
-            navigate('/farmer-dashboard')
+
+            if (profile.role === 'buyer') {
+                navigate('/buyer-dashboard')
+            } else {
+                navigate('/farmer-dashboard')
+            }
         } catch (err) {
             setError(err.message)
         } finally {

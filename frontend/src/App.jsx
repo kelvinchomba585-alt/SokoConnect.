@@ -7,6 +7,7 @@ import { getProducts, deleteProduct } from './services/productService'
 import AddProduct from './pages/AddProduct'
 import EditProduct from './pages/EditProduct'
 import FarmerDashboard from './pages/FarmerDashboard'
+import BuyerDashboard from './pages/BuyerDashboard'
 import Register from './pages/Register'
 import Login from './pages/Login'
 import ProtectedRoute from './components/ProtectedRoute';
@@ -641,8 +642,8 @@ function App() {
         <Route
           path="/add-product"
           element={
-            <ProtectedRoute>
-              <AddProduct />
+            <ProtectedRoute allowedRole="farmer">
+                <AddProduct />
             </ProtectedRoute>
           }
         />
@@ -650,8 +651,8 @@ function App() {
         <Route
           path="/edit-product/:id"
           element={
-            <ProtectedRoute>
-              <EditProduct />
+            <ProtectedRoute allowedRole="farmer">
+                <EditProduct />
             </ProtectedRoute>
           }
         />
@@ -659,10 +660,19 @@ function App() {
         <Route
           path="/farmer-dashboard"
           element={
-            <ProtectedRoute>
-              <FarmerDashboard />
-            </ProtectedRoute>
+           <ProtectedRoute allowedRole="farmer">
+                <FarmerDashboard />
+           </ProtectedRoute>
           }
+        />
+
+        <Route
+            path="/buyer-dashboard"
+            element={
+                <ProtectedRoute allowedRole="buyer">
+                    <BuyerDashboard />
+                </ProtectedRoute>
+            }
         />
 
         <Route path="/register" element={<Register />} />

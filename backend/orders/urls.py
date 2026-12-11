@@ -2,6 +2,7 @@ from django.urls import path
 from .views import (
     CreateOrderView,
     FarmerOrdersView,
+    BuyerOrdersView,
     UpdateOrderItemStatusView
 )
 
@@ -10,6 +11,8 @@ urlpatterns = [
 
     path('farmer/', FarmerOrdersView.as_view(), name='farmer-orders'),
 
+    path('buyer/', BuyerOrdersView.as_view(), name='buyer-orders'),
+    
     path(
         'items/<int:item_id>/status/',
         UpdateOrderItemStatusView.as_view(),

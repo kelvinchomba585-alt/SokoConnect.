@@ -92,6 +92,18 @@ class CreateOrderView(APIView):
             status=status.HTTP_201_CREATED
         )
 
+class BuyerOrdersView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        orders = Order.objects.filter(
+            customer=request.user
+        ).order_by('-created_at')
+
+        serializer = OrderSerializer(orders, many=True)
+
+        return Response(serializer.data)
+
 class FarmerOrdersView(APIView):
     permission_classes = [IsAuthenticated]
 

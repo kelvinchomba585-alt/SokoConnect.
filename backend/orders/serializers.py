@@ -17,6 +17,7 @@ class OrderItemSerializer(serializers.ModelSerializer):
             'quantity',
             'unit_price',
             'subtotal',
+            'status',
         ]
         read_only_fields = ['id', 'unit_price', 'subtotal']
 

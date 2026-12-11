@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { getMyProducts, deleteProduct } from '../services/productService'
 import {
   getFarmerProfile,
@@ -9,6 +9,17 @@ import FarmerOrders from '../components/FarmerOrders'
 
 
 function FarmerDashboard() {
+  const navigate = useNavigate()
+  const handleLogout = () => {
+      localStorage.removeItem('accessToken')
+      localStorage.removeItem('refreshToken')
+      localStorage.removeItem('userRole')
+
+      window.dispatchEvent(new Event('authChanged'))
+
+      navigate('/login')
+  }
+
   const [products, setProducts] = useState([])
   const [loading, setLoading] = useState(true)
   const [profile, setProfile] = useState(null)
@@ -174,9 +185,15 @@ useEffect(() => {
           <p>Manage your farm products and available stock.</p>
         </div>
 
-        <Link to="/add-product" className="add-product-btn">
-          + Add New Product
-        </Link>
+       <div className="dashboard-actions">
+            <Link to="/add-product" className="add-product-btn">
+                + Add New Product
+            </Link>
+
+            <button onClick={handleLogout} className="logout-btn">
+                Logout
+            </button>
+        </div>
       </div>
 
       <div className="dashboard-stats">

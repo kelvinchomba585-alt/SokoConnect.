@@ -3,15 +3,32 @@ from rest_framework.permissions import AllowAny, IsAuthenticated, IsAuthenticate
 from rest_framework.decorators import action
 from rest_framework.response import Response
 from rest_framework.exceptions import PermissionDenied
+from rest_framework.permissions import BasePermission
 
 from .models import Product
 from .serializers import ProductSerializer
+from accounts.models import UserProfile
 
+class IsFarmerOrReadOnly(BasePermission):
 
+    def has_permission(self, request, view):
+        if request.method in ['GET', 'HEAD', 'OPTIONS']:
+            return True
+
+        if not request.user or not request.user.is_authenticated:
+            return False
+
+        profile, created = UserProfile.objects.get_or_create(
+            user=request.user,
+            defaults={'role': 'farmer'}
+        )
+
+        return profile.role == 'farmer'
+    
 class ProductViewSet(viewsets.ModelViewSet):
     queryset = Product.objects.all().order_by('-created_at')
     serializer_class = ProductSerializer
-    permission_classes = [IsAuthenticatedOrReadOnly]
+    permission_classes = [IsFarmerOrReadOnly]
 
     def perform_create(self, serializer):
         serializer.save(owner=self.request.user)
@@ -28,6 +45,7 @@ class ProductViewSet(viewsets.ModelViewSet):
                 raise PermissionDenied(
                     "You can only manage your own products."
                 )
+        return obj
     @action(
         detail=False,
         methods=['get'],
@@ -43,4 +61,3 @@ class ProductViewSet(viewsets.ModelViewSet):
 
         return Response(serializer.data)
 
-        return obj
