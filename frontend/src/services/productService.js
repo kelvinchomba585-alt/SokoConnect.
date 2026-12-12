@@ -57,18 +57,40 @@ export const addProduct = async (product) => {
     return newProduct;
 };
 export const updateProduct = async (id, product) => {
-    const token = localStorage.getItem('accessToken');
+    const formData = new FormData();
 
-    const response = await fetch(`${API_URL}${id}/`, {
-        method: 'PATCH',
-        headers: {
-            'Content-Type': 'application/json',
-            Authorization: `Bearer ${token}`,
-        },
-        body: JSON.stringify(product),
+    Object.entries(product).forEach(([key, value]) => {
+        if (value !== null && value !== undefined && value !== '') {
+            formData.append(key, value);
+        }
     });
 
+    let token = localStorage.getItem('accessToken');
+
+    let response = await fetch(`${API_URL}${id}/`, {
+        method: 'PATCH',
+        headers: {
+            Authorization: `Bearer ${token}`,
+        },
+        body: formData,
+    });
+
+    // Refresh expired access token and retry
+    if (response.status === 401) {
+        token = await refreshAccessToken();
+
+        response = await fetch(`${API_URL}${id}/`, {
+            method: 'PATCH',
+            headers: {
+                Authorization: `Bearer ${token}`,
+            },
+            body: formData,
+        });
+    }
+
     if (!response.ok) {
+        const errorData = await response.json();
+        console.error('Product update error:', errorData);
         throw new Error('Failed to update product');
     }
 
