@@ -78,3 +78,33 @@ export const updateFarmerProfile = async (profileData) => {
 
     return await response.json();
 };
+
+// Refresh an expired access token
+export const refreshAccessToken = async () => {
+    const refresh = localStorage.getItem('refreshToken');
+
+    if (!refresh) {
+        throw new Error('No refresh token found. Please log in again.');
+    }
+
+    const response = await fetch(`${API_URL}token/refresh/`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ refresh }),
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        localStorage.removeItem('accessToken');
+        localStorage.removeItem('refreshToken');
+        window.dispatchEvent(new Event('authChanged'));
+        throw new Error('Session expired. Please log in again.');
+    }
+
+    localStorage.setItem('accessToken', data.access);
+
+    return data.access;
+};

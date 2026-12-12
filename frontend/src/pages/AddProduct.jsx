@@ -14,6 +14,8 @@ function AddProduct() {
 
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
+  const [image, setImage] = useState(null)
+  const [isSubmitting, setIsSubmitting] = useState(false)
 
   const handleChange = (e) => {
     setFormData({
@@ -22,14 +24,19 @@ function AddProduct() {
     })
   }
 
-  const handleSubmit = async (e) => {
+ const handleSubmit = async (e) => {
     e.preventDefault()
+
+    if (isSubmitting) return
+
+    setIsSubmitting(true)
     setMessage('')
     setError('')
 
     try {
       const product = {
         ...formData,
+        image: image,
         price: Number(formData.price),
         stock: Number(formData.stock),
       }
@@ -47,9 +54,12 @@ function AddProduct() {
         stock: '',
         unit: 'kg',
       })
+      setImage(null)
     } catch (err) {
       setError('Unable to add product. Please check your details.')
       console.error(err)
+    } finally {
+      setIsSubmitting(false)
     }
   }
 
@@ -92,6 +102,18 @@ function AddProduct() {
               onChange={handleChange}
               required
             />
+          </div>
+
+          <div className="form-group">
+            <label htmlFor="image">Product Image</label>
+            <input
+              id="image"
+              type="file"
+              name="image"
+              accept="image/*"
+              onChange={(e) => setImage(e.target.files[0])}
+            />
+            <small>Upload a clear photo of your farm produce.</small>
           </div>
 
           <div className="form-group">
@@ -187,8 +209,19 @@ function AddProduct() {
             />
           </div>
 
-          <button type="submit" className="add-product-submit">
-            + Add Product
+          <button
+            type="submit"
+            className={`add-product-submit ${isSubmitting ? 'loading' : ''}`}
+            disabled={isSubmitting}
+          >
+            {isSubmitting ? (
+              <>
+                <span className="button-spinner"></span>
+                Adding Product...
+              </>
+            ) : (
+              '+ Add Product'
+            )}
           </button>
 
         </form>

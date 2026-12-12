@@ -1,3 +1,5 @@
+import { refreshAccessToken } from './authService';
+
 const API_URL = `${import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'}/api/products/`;
 
 export const getProducts = async () => {
@@ -9,19 +11,42 @@ export const getProducts = async () => {
 
     return await response.json();
 };
-export const addProduct = async (product) => {
-    const token = localStorage.getItem('accessToken');
 
-    const response = await fetch(API_URL, {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-            Authorization: `Bearer ${token}`,
-        },
-        body: JSON.stringify(product),
+export const addProduct = async (product) => {
+    const formData = new FormData();
+
+    Object.entries(product).forEach(([key, value]) => {
+        if (value !== null && value !== undefined && value !== '') {
+            formData.append(key, value);
+        }
     });
 
+    let token = localStorage.getItem('accessToken');
+
+    let response = await fetch(API_URL, {
+        method: 'POST',
+        headers: {
+            Authorization: `Bearer ${token}`,
+        },
+        body: formData,
+    });
+
+    // If access token has expired, refresh it and retry
+    if (response.status === 401) {
+        token = await refreshAccessToken();
+
+        response = await fetch(API_URL, {
+            method: 'POST',
+            headers: {
+                Authorization: `Bearer ${token}`,
+            },
+            body: formData,
+        });
+    }
+
     if (!response.ok) {
+        const errorData = await response.json();
+        console.error('Product upload error:', errorData);
         throw new Error('Failed to add product');
     }
 

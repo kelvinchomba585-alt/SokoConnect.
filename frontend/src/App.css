@@ -1420,6 +1420,8 @@ body {
 }
 
 .add-product-submit {
+  width: 100%;
+  min-height: 52px;
   background: #166534;
   color: #ffffff;
   border: none;
@@ -1428,13 +1430,46 @@ body {
   font-size: 16px;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.2s, transform 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
   margin-top: 10px;
 }
 
-.add-product-submit:hover {
+.add-product-submit:hover:not(:disabled) {
   background: #14532d;
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(22, 101, 52, 0.2);
+}
+
+.add-product-submit:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.add-product-submit:disabled {
+  background: #6b9b7b;
+  cursor: not-allowed;
+  opacity: 0.85;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Loading spinner */
+.button-spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: buttonSpin 0.7s linear infinite;
+}
+
+@keyframes buttonSpin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .add-product-form .success-message,
@@ -1725,4 +1760,19 @@ body {
     .buyer-empty-state {
         padding: 35px 18px;
     }
+}
+
+/* Responsive Add Product button */
+@media (max-width: 600px) {
+  .add-product-submit {
+    width: 100%;
+    min-height: 54px;
+    font-size: 16px;
+    padding: 16px;
+    border-radius: 10px;
+  }
+
+  .add-product-submit:active:not(:disabled) {
+    transform: scale(0.98);
+  }
 }

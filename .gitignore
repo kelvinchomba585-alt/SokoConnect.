@@ -40,3 +40,4 @@ __pycache__/
 backend/staticfiles/
 
 # Local media uploads (deployment storage will be configured separately)
+backend/media/
