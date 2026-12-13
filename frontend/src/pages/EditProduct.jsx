@@ -150,7 +150,18 @@ function EditProduct() {
             <h3>Product Information</h3>
             <p>Update the details of your farm produce.</p>
           </div>
-
+          <div className="form-group">
+            <label htmlFor="name">Product Name</label>
+            <input
+              id="name"
+              type="text"
+              name="name"
+              placeholder="e.g. Fresh Tomatoes"
+              value={formData.name}
+              onChange={handleChange}
+              required
+            />
+          </div>
           <div className="form-group">
             <label>Product Image</label>
 
@@ -317,6 +328,7 @@ function EditProduct() {
 
           <button
             type="button"
+            className="back-dashboard-btn"
             onClick={() => navigate('/farmer-dashboard')}
             style={{
               width: '100%',

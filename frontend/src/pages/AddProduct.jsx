@@ -124,7 +124,18 @@ const handleSubmit = async (e) => {
             <h3>Product Information</h3>
             <p>Tell customers about your farm produce.</p>
           </div>
-
+          <div className="form-group">
+            <label htmlFor="name">Product Name</label>
+            <input
+              id="name"
+              type="text"
+              name="name"
+              placeholder="e.g. Fresh Tomatoes"
+              value={formData.name}
+              onChange={handleChange}
+              required
+            />
+          </div>
           <div className="form-group">
               <label htmlFor="image">Product Image</label>
 
@@ -157,20 +168,7 @@ const handleSubmit = async (e) => {
                       />
                   </div>
               )}
-          </div>
-
-          <div className="form-group">
-            <label htmlFor="image">Product Image</label>
-            <input
-              id="image"
-              type="file"
-              name="image"
-              accept="image/*"
-              onChange={(e) => setImage(e.target.files[0])}
-            />
-            <small>Upload a clear photo of your farm produce.</small>
-          </div>
-
+          </div>        
           <div className="form-group">
             <label htmlFor="description">Description</label>
             <textarea

@@ -1776,3 +1776,25 @@ body {
     transform: scale(0.98);
   }
 }
+
+/* BACK TO FARMER DASHBOARD BUTTON */
+.back-dashboard-btn {
+  display: block;
+  width: 100%;
+  min-height: 50px;
+  margin-top: 15px;
+  padding: 13px;
+  background-color: #ffffff !important;
+  color: #166534 !important;
+  -webkit-text-fill-color: #166534;
+  border: 1px solid #166534;
+  border-radius: 8px;
+  font-size: 15px !important;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+}
+
+.back-dashboard-btn:hover {
+  background-color: #f0fdf4 !important;
+}
