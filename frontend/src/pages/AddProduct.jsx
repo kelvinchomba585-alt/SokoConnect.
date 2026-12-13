@@ -16,6 +16,9 @@ function AddProduct() {
   const [error, setError] = useState('')
   const [image, setImage] = useState(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [imageError, setImageError] = useState('')
+  const [imagePreview, setImagePreview] = useState('')
+  
 
   const handleChange = (e) => {
     setFormData({
@@ -24,10 +27,41 @@ function AddProduct() {
     })
   }
 
- const handleSubmit = async (e) => {
+ const handleImageChange = (e) => {
+    const selectedFile = e.target.files[0]
+
+    setImageError('')
+    setImage(null)
+    setImagePreview('')
+
+    if (!selectedFile) return
+
+    if (!selectedFile.type.startsWith('image/')) {
+        setImageError('Please select a valid image file.')
+        e.target.value = ''
+        return
+    }
+
+    if (selectedFile.size > 5 * 1024 * 1024) {
+        setImageError('Image size must not exceed 5 MB.')
+        e.target.value = ''
+        return
+    }
+
+    setImage(selectedFile)
+
+    const reader = new FileReader()
+
+    reader.onload = () => {
+        setImagePreview(reader.result)
+    }
+
+    reader.readAsDataURL(selectedFile)
+}
+const handleSubmit = async (e) => {
     e.preventDefault()
 
-    if (isSubmitting) return
+    if (isSubmitting || imageError) return
 
     setIsSubmitting(true)
     setMessage('')
@@ -92,16 +126,37 @@ function AddProduct() {
           </div>
 
           <div className="form-group">
-            <label htmlFor="name">Product Name</label>
-            <input
-              id="name"
-              type="text"
-              name="name"
-              placeholder="e.g. Fresh Red Tomatoes"
-              value={formData.name}
-              onChange={handleChange}
-              required
-            />
+              <label htmlFor="image">Product Image</label>
+
+              <input
+                  id="image"
+                  type="file"
+                  name="image"
+                  accept="image/*"
+                  onChange={handleImageChange}
+              />
+
+              <small>Upload a clear photo of your farm produce (maximum 5 MB).</small>
+
+              {imageError && (
+                  <p className="error-message">{imageError}</p>
+              )}
+
+              {imagePreview && (
+                  <div style={{ marginTop: '15px' }}>
+                      <p>Image Preview:</p>
+                      <img
+                          src={imagePreview}
+                          alt="Product preview"
+                          style={{
+                              width: '180px',
+                              height: '140px',
+                              objectFit: 'cover',
+                              borderRadius: '8px',
+                          }}
+                      />
+                  </div>
+              )}
           </div>
 
           <div className="form-group">

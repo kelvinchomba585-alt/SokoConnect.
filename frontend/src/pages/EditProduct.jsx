@@ -9,6 +9,8 @@ function EditProduct() {
   const [formData, setFormData] = useState(null)
   const [image, setImage] = useState(null)
   const [currentImage, setCurrentImage] = useState('')
+  const [imageError, setImageError] = useState('')
+  const [imagePreview, setImagePreview] = useState('')
   const [error, setError] = useState('')
   const [message, setMessage] = useState('')
   const [loading, setLoading] = useState(true)
@@ -56,10 +58,41 @@ function EditProduct() {
     })
   }
 
+  const handleImageChange = (e) => {
+      const selectedFile = e.target.files[0]
+
+      setImageError('')
+      setImage(null)
+      setImagePreview('')
+
+      if (!selectedFile) return
+
+      if (!selectedFile.type.startsWith('image/')) {
+          setImageError('Please select a valid image file.')
+          e.target.value = ''
+          return
+      }
+
+      if (selectedFile.size > 5 * 1024 * 1024) {
+          setImageError('Image size must not exceed 5 MB.')
+          e.target.value = ''
+          return
+      }
+
+      setImage(selectedFile)
+
+      const reader = new FileReader()
+
+      reader.onload = () => {
+          setImagePreview(reader.result)
+      }
+
+      reader.readAsDataURL(selectedFile)
+  }
   const handleSubmit = async (e) => {
     e.preventDefault()
 
-    if (isSubmitting) return
+    if (isSubmitting || imageError) return
 
     setIsSubmitting(true)
     setError('')
@@ -119,52 +152,63 @@ function EditProduct() {
           </div>
 
           <div className="form-group">
-            <label htmlFor="name">Product Name</label>
-            <input
-              id="name"
-              type="text"
-              name="name"
-              placeholder="e.g. Fresh Red Tomatoes"
-              value={formData.name}
-              onChange={handleChange}
-              required
-            />
-          </div>
+            <label>Product Image</label>
 
-          <div className="form-group">
-            <label>Current Product Image</label>
-
-            {currentImage ? (
-              <img
-                src={currentImage}
-                alt={formData.name}
-                style={{
-                  width: '150px',
-                  height: '120px',
-                  objectFit: 'cover',
-                  borderRadius: '8px',
-                  marginBottom: '12px',
-                }}
-              />
+            {imagePreview ? (
+              <div style={{ marginTop: '10px' }}>
+                <p>New Image Preview:</p>
+                <img
+                  src={imagePreview}
+                  alt="New product preview"
+                  style={{
+                    width: '180px',
+                    height: '140px',
+                    objectFit: 'cover',
+                    borderRadius: '8px',
+                    marginBottom: '12px',
+                  }}
+                />
+              </div>
+            ) : currentImage ? (
+              <div style={{ marginTop: '10px' }}>
+                <p>Current Image:</p>
+                <img
+                  src={currentImage}
+                  alt={formData.name}
+                  style={{
+                    width: '180px',
+                    height: '140px',
+                    objectFit: 'cover',
+                    borderRadius: '8px',
+                    marginBottom: '12px',
+                  }}
+                />
+              </div>
             ) : (
               <p>No image uploaded for this product.</p>
             )}
-          </div>
 
-          <div className="form-group">
             <label htmlFor="image">Upload New Image</label>
+
             <input
               id="image"
               type="file"
               name="image"
               accept="image/*"
-              onChange={(e) => setImage(e.target.files[0] || null)}
+              onChange={handleImageChange}
             />
+
             <small>
-              Select a new image only if you want to replace the current one.
+              Maximum image size: 5 MB. Leave empty to keep the current image.
             </small>
+
+            {imageError && (
+              <p className="error-message">{imageError}</p>
+            )}
           </div>
 
+         
+         
           <div className="form-group">
             <label htmlFor="description">Description</label>
             <textarea
