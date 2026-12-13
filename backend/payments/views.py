@@ -5,7 +5,7 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework import status
 from rest_framework.permissions import AllowAny
-
+from django.db import transaction
 
 from orders.models import Order
 from .models import Payment
@@ -130,41 +130,74 @@ class MpesaCallbackView(APIView):
             )
 
         try:
-            payment = Payment.objects.get(
-                checkout_request_id=checkout_request_id
-            )
+            with transaction.atomic():
+                payment = Payment.objects.select_for_update().get(
+                    checkout_request_id=checkout_request_id
+                )
+
+                if payment.status != 'Pending':
+                    return Response({
+                        'ResultCode': 0,
+                        'ResultDesc': 'Accepted'
+                    })
+
+                if result_code == 0:
+                    metadata = stk_callback.get(
+                        'CallbackMetadata', {}
+                    ).get('Item', [])
+
+                    transaction_details = {
+                        item.get('Name'): item.get('Value')
+                        for item in metadata
+                    }
+
+                    receipt_number = transaction_details.get(
+                        'MpesaReceiptNumber'
+                    )
+
+                    paid_amount = transaction_details.get('Amount')
+
+                    if not receipt_number or paid_amount is None:
+                        return Response({
+                            'ResultCode': 0,
+                            'ResultDesc': 'Payment details incomplete'
+                        })
+
+                    if Decimal(str(paid_amount)) != payment.amount:
+                        return Response({
+                            'ResultCode': 0,
+                            'ResultDesc': 'Payment amount mismatch'
+                        })
+
+                    payment.status = 'Successful'
+                    payment.mpesa_receipt_number = receipt_number
+
+                    order = Order.objects.select_for_update().get(
+                        id=payment.order_id
+                    )
+
+                    order.status = 'Confirmed'
+                    order.save(update_fields=['status'])
+
+                    order.items.update(status='Confirmed')
+
+                else:
+                    payment.status = 'Failed'
+
+                payment.result_description = result_description
+
+                payment.save()
+
         except Payment.DoesNotExist:
             return Response(
                 {'error': 'Payment not found.'},
                 status=status.HTTP_404_NOT_FOUND
             )
 
-        if payment.status != 'Pending':
-            return Response({'ResultCode': 0, 'ResultDesc': 'Accepted'})
-
-        if result_code == 0:
-            payment.status = 'Successful'
-
-            metadata = stk_callback.get(
-                'CallbackMetadata', {}
-            ).get('Item', [])
-
-            for item in metadata:
-                if item.get('Name') == 'MpesaReceiptNumber':
-                    payment.mpesa_receipt_number = item.get('Value')
-
-        else:
-            payment.status = 'Failed'
-
-        payment.result_description = result_description
-
-        payment.save()
-
         return Response({
             'ResultCode': 0,
             'ResultDesc': 'Accepted'
         })
-
 class PaymentStatusView(APIView):
     permission_classes = [IsAuthenticated]
 

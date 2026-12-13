@@ -320,16 +320,19 @@ function EditProduct() {
             onClick={() => navigate('/farmer-dashboard')}
             style={{
               width: '100%',
-              marginTop: '10px',
-              padding: '12px',
+              marginTop: '15px',
+              padding: '13px',
               borderRadius: '8px',
-              border: '1px solid #d1d5db',
+              border: '1px solid #166534',
               background: '#ffffff',
+              color: '#166534',
               cursor: 'pointer',
               fontSize: '15px',
+              fontWeight: '600',
+              transition: 'all 0.3s ease',
             }}
           >
-            Cancel
+            ← Back to Farmer Dashboard
           </button>
 
         </form>
